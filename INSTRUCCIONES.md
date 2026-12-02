@@ -38,8 +38,7 @@ Las guías de la demostración son de **ejemplo**: el docente las cambia o las b
 Con eso, el docente entra con `profe` y la contraseña del paso 4, crea los estudiantes desde la app y ellos entran con el usuario y la contraseña que la app les genera.
 Cada estudiante entra **una vez con internet**; después todo funciona sin señal y se sincroniza solo cuando vuelve.
 
-Si ya habías pegado una versión anterior de `schema.sql`, ejecuta de nuevo solo las últimas 3 líneas (las de "el docente puede borrar..."): son las que dejan reiniciar y eliminar estudiantes.
-Eliminar un estudiante borra su perfil, avance y dudas; su usuario deja de poder entrar.
+El proyecto `cultivapp` de Supabase ya está creado, con tablas, permisos, las 4 guías, el docente `profe` y `config.js` lleno. Para dejar la demostración sin nube, vacía `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
 
 ## 3. Publicarla en GitHub Pages (ya está) o en Vercel
 

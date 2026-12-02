@@ -2,7 +2,7 @@
 (function () {
   const C = window.CULTIVAPP || {};
   const REMOTE = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY);
-  const KEY = 'cultivapp.v1';
+  const KEY = REMOTE ? 'cultivapp.nube.v1' : 'cultivapp.v1'; // los datos de la demostración no se mezclan con los de la nube
   const listeners = [];
   const uuid = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
     const r = (Math.random() * 16) | 0;
@@ -286,8 +286,9 @@
     const r = await fetch(C.SUPABASE_URL + '/auth/v1/signup', { method: 'POST', headers: H(), body: JSON.stringify({ email, password }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.access_token) throw new Error('No se pudo crear la cuenta. En Supabase, apaga "Confirm email" y prende "Allow new users to sign up".');
-    const p = await fetch(C.SUPABASE_URL + '/rest/v1/profiles', { method: 'POST', headers: H(j.access_token, { Prefer: 'return=minimal' }), body: JSON.stringify({ id: j.user.id, username, name, role: 'estudiante' }) });
-    if (!p.ok) throw new Error('La cuenta se creó pero no se pudo guardar el perfil.');
+    // el perfil lo guarda el docente con su propia sesión
+    try { await rest('profiles', { method: 'POST', body: { id: j.user.id, username, name, role: 'estudiante' }, prefer: 'return=minimal' }); }
+    catch (e) { throw new Error('La cuenta se creó pero no se pudo guardar el perfil.'); }
     S.profiles.push({ id: j.user.id, username, name, role: 'estudiante' }); save(); emit();
     return { username, password, name };
   }

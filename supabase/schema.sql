@@ -48,12 +48,13 @@ alter table guides enable row level security;
 alter table progress enable row level security;
 alter table doubts enable row level security;
 
--- perfiles: cada quien ve el suyo; el docente ve todos; al crearse, solo como estudiante
+-- perfiles: cada quien ve el suyo; el docente ve todos y es el único que crea estudiantes
+-- (aunque alguien se registre por su cuenta, sin perfil no puede leer ni escribir nada)
 create policy "perfil: ver" on profiles for select to authenticated using (id = auth.uid() or is_teacher());
-create policy "perfil: crear estudiante" on profiles for insert to authenticated with check (id = auth.uid() and role = 'estudiante');
+create policy "perfil: docente crea estudiante" on profiles for insert to authenticated with check (is_teacher() and role = 'estudiante');
 
--- guías: todos leen, solo el docente escribe
-create policy "guias: ver" on guides for select to authenticated using (true);
+-- guías: leen quienes tienen perfil, solo el docente escribe
+create policy "guias: ver" on guides for select to authenticated using (exists (select 1 from profiles where id = auth.uid()));
 create policy "guias: docente escribe" on guides for all to authenticated using (is_teacher()) with check (is_teacher());
 
 -- avance: cada estudiante el suyo; el docente ve todo

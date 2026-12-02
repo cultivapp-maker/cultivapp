@@ -1,6 +1,6 @@
 // Service worker: deja la app funcionando sin internet.
 // Los archivos de la app se guardan al abrirla y se actualizan solos en segundo plano.
-const CACHE = 'cultivapp-v4';
+const CACHE = 'cultivapp-v5';
 const SHELL = ['./', 'index.html', 'styles.css', 'config.js', 'store.js', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'fonts/atkinson-400.woff2', 'fonts/atkinson-700.woff2', 'fonts/bricolage.woff2'];
