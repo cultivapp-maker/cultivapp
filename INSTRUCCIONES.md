@@ -40,15 +40,10 @@ Cada estudiante entra **una vez con internet**; después todo funciona sin seña
 
 El proyecto `cultivapp` de Supabase ya está creado, con tablas, permisos, las 4 guías, el docente `profe` y `config.js` lleno. Para dejar la demostración sin nube, vacía `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
 
-## 3. Publicarla en GitHub Pages (ya está) o en Vercel
+## 3. La app publicada
 
-La app ya está publicada en https://alianzaeducacionrural.github.io/cultivapp/ : cada cambio que se sube a la rama `main` se actualiza solo.
-Si prefieres Vercel:
-
-1. Crea una cuenta en https://vercel.com.
-2. **Add New → Project**: sube la carpeta `app` (o conéctala desde GitHub). Framework: **Other**. No hay comandos de construcción.
-3. Vercel te da un enlace `https://algo.vercel.app`. Ese enlace es la app: se comparte por WhatsApp.
-4. En el celular, abre el enlace y usa **Instalar app** (Android/Chrome) o **Compartir → Añadir a pantalla de inicio** (iPhone/Safari).
+La app está en **https://micultivapp.vercel.app** (Vercel, equipo `cultivapp-maker`). Ese enlace se comparte por WhatsApp.
+En el celular, abre el enlace y usa **Instalar app** (Android/Chrome) o **Compartir → Añadir a pantalla de inicio** (iPhone/Safari).
 
 ## 4. Antes de sustentar
 
